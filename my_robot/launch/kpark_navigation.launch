@@ -1,0 +1,14 @@
+<launch>
+	<include file="/home/jihoon/catkin_ws/src/ws_livox/src/livox_ros_driver2/launch_ROS1/msg_MID360.launch" />
+	<node pkg="tf" type="static_transform_publisher" name="camera_to_body"
+        args="0 0 0 0 0 0 camera_init body 100" />
+  <node pkg="tf" type="static_transform_publisher" name="body_to_lidar"
+        args="0.3 0.0 0.4 0 0 0 body lidar_base 100" />
+  <node pkg="tf" type="static_transform_publisher" name="lidar_to_livox"
+        args="0.1 0 0 0 0 0 lidar_base livox_frame 100" />
+	<node pkg="livox_to_pointcloud2" type="livox_to_pointcloud2_node" name="livox_to_pointcloud2_node" output="screen" />
+   	<include file="/home/jihoon/catkin_ws/src/md/launch/md_robot_node.launch" />
+	<include file="/home/jihoon/catkin_ws/src/lidar_obstacle_detector/launch/mai_city.launch" />
+
+</launch>
+

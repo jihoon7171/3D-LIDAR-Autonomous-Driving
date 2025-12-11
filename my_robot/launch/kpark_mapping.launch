@@ -1,0 +1,8 @@
+<launch>
+    <include file="/home/jihoon/catkin_ws/src/md/launch/md_robot_node.launch" />
+    <include file="/home/jihoon/catkin_ws/src/ws_livox/src/livox_ros_driver2/launch_ROS1/msg_MID360.launch" />
+    <include file="/home/jihoon/catkin_ws/src/turtlebot3/turtlebot3_teleop/launch/turtlebot3_teleop_key.launch" />
+    <include file="/home/jihoon/catkin_ws/src/FAST_LIO/launch/mapping_mid360.launch" />
+	<node pkg="rosbag" type="record" name="rosbag_record" output="screen" args="-a -O /home/jihoon/path.bag" />
+</launch>
+

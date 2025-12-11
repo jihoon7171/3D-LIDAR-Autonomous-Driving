@@ -1,0 +1,10 @@
+<launch>
+	<node pkg="my_robot" type="final_warping.py" name="final_warping" output="screen" />
+	<node pkg="ct_and_send" type="capture_and_send_image_node.py" name="ct_and_send" output="screen" />
+    <include file="/home/jihoon/catkin_ws/src/realsense-ros/realsense2_camera/launch/rs_camera.launch" />
+    <include file="/home/jihoon/catkin_ws/src/ocr_ros/launch/ocr_ros.launch" />
+    <include file="/home/jihoon/catkin_ws/src/yolov5_ros/launch/yolov5.launch" />
+    <include file="/home/jihoon/catkin_ws/src/ublox_f9p/ntrip_ros/launch/ntrip_ros.launch" />
+ 	
+</launch>
+
